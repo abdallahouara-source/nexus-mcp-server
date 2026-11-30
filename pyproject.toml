@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nexus-mcp"
+version = "1.0.0"
+description = "Enterprise Database & Web Intelligence MCP Server for Claude Desktop & Cursor"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "LOSI Engineering Team" }
+]
+dependencies = [
+    "fastmcp>=4.2.0",
+    "pydantic>=2.10.0",
+    "httpx>=0.28.0",
+    "beautifulsoup4>=4.12.0",
+    "markdownify>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "aiosqlite>=0.20.0",
+]
+
+[project.scripts]
+nexus-mcp = "server:mcp.run"
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["test_server.py"]
